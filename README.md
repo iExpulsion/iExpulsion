@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Andrew Harris: Game Mods and Tools" src="assets/header-light.svg" width="100%">
+  <img alt="Expulsion (Andrew Harris): Game Mods and Tools" src="assets/header-light.svg" width="100%">
 </picture>
 
 I'm a software developer working mainly in C# and .NET, with Lua and Python alongside. My public work is tooling for games: World of Warcraft 3.3.5a addons for private servers built on [AzerothCore](https://github.com/azerothcore/azerothcore-wotlk), a .NET desktop launcher, and C# mods for [Erenshor](https://store.steampowered.com/app/2382520/Erenshor/). I build them end to end: data pipelines, algorithms, UI libraries, automated tests and release CI, with documentation written for the people who use them.

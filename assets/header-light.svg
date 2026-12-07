@@ -18,7 +18,7 @@
     <circle cx="860" cy="170" r="80" fill="#ffc400" fill-opacity="0.10"/>
   </g>
   <rect x="48" y="52" width="6" height="96" rx="3" fill="#ffc400"/>
-  <text x="76" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#202124">Andrew Harris</text>
-  <text x="78" y="134" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#5f6368">Game Mods and Tools</text>
+  <text x="76" y="98" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#202124">Expulsion</text>
+  <text x="78" y="134" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="20" fill="#5f6368">Andrew Harris · Game Mods and Tools</text>
   <text x="852" y="186" text-anchor="end" font-family="Consolas, Menlo, monospace" font-size="14" fill="#9aa0a6">@iExpulsion</text>
 </svg>
