@@ -1,0 +1,18 @@
+{
+ "2026-12-17": {
+  "AddonTraffic": 25,
+  "Expulsion.Erenshor.SpellSkillCleanupFix": 300,
+  "Expulsion.Erenshor.VendorInfo": 90,
+  "Expulsion.Erenshor.Wellstone": 210,
+  "Expulsion.Erenshor.WikiMap": 271,
+  "Expulsion.Erenshor.ZoneInfo": 413,
+  "InstanceGPS": 510,
+  "InstanceGPS-Synastria": 191,
+  "QuestGPS": 1,
+  "RotationAssist": 206,
+  "RotationAssist-Synastria": 61,
+  "SynastriaBuildSuite": 193,
+  "SynastriaCompanion": 434,
+  "SynastriaLauncher": 430
+ }
+}
