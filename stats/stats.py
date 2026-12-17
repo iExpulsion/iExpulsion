@@ -3,9 +3,9 @@
     GH_TOKEN=... py -I -X utf8 stats/stats.py
 
 GitHub only reports running totals, so each run records the per-repo totals in stats/history.json when they differ
-from the last snapshot; the "+N" trend line comes from that history. The curve under it counts each release's
-downloads on the day the release was published, so it reaches back before the history and is labeled as such.
-Writes assets/stats-dark.svg and assets/stats-light.svg. Standard library only, so the workflow needs no installs.
+from the last snapshot; the "+N" trend line comes from that history. Under it, bars count releases per week across
+the public repos over the last WEEKS weeks. Writes assets/stats-dark.svg and assets/stats-light.svg. Standard
+library only, so the workflow needs no installs.
 """
 import datetime, json, os, urllib.request
 from xml.sax.saxutils import escape
@@ -16,7 +16,7 @@ HISTORY = os.path.join(ROOT, "stats", "history.json")
 TOP = 6
 H = 304
 TREND_DAYS = 30
-CURVE_POINTS = 135
+WEEKS = 12
 NAMES = {
     "SynastriaLauncher": "Synastria Launcher",
     "SynastriaCompanion": "Synastria Companion",
@@ -53,11 +53,13 @@ def api(path):
 
 
 def collect():
-    """Per-repo download totals and latest published release, for repos whose releases have files."""
-    repos = {}
+    """Per-repo download totals and latest published release for repos whose releases have files, plus the publish
+    date of every release in any public repo."""
+    repos, release_dates = {}, []
     for repo in api(f"/users/{OWNER}/repos?type=owner"):
         if not repo["fork"] and not repo["private"]:
             releases = [r for r in api(f"/repos/{OWNER}/{repo['name']}/releases") if not r["draft"]]
+            release_dates += [datetime.date.fromisoformat(r["published_at"][:10]) for r in releases]
             total = sum(a["download_count"] for r in releases for a in r["assets"])
             stable = [r for r in releases if not r["prerelease"]] or releases
             latest = max(stable, key=lambda r: r["published_at"], default=None)
@@ -66,9 +68,8 @@ def collect():
                     "downloads": total,
                     "tag": latest["tag_name"] if latest else None,
                     "date": latest["published_at"][:10] if latest else None,
-                    "by_release": [(r["published_at"][:10], sum(a["download_count"] for a in r["assets"])) for r in releases],
                 }
-    return repos
+    return repos, release_dates
 
 
 def record(history, today, totals):
@@ -84,23 +85,6 @@ def total_on(history, day):
     """The total downloads as of the end of day, from the newest snapshot on or before it."""
     days = [d for d in history if d <= day]
     return sum(history[max(days)].values()) if days else None
-
-
-def release_curve(repos, today):
-    """Cumulative downloads with each release's files counted on the day it was published, from the first release
-    to today, sampled down to at most CURVE_POINTS points. Returns the points and the first release date."""
-    per_day = {}
-    for r in repos.values():
-        for day, count in r["by_release"]:
-            per_day[day] = per_day.get(day, 0) + count
-    first = datetime.date.fromisoformat(min(per_day))
-    days = [first + datetime.timedelta(days=i) for i in range((today - first).days + 1)]
-    running, points = 0, []
-    for day in days:
-        running += per_day.get(day.isoformat(), 0)
-        points.append(running)
-    step = max(1, len(points) // CURVE_POINTS)
-    return points[::step] + ([points[-1]] if (len(points) - 1) % step else []), first
 
 
 def short_date(iso):
@@ -120,20 +104,30 @@ def trend_line(history, today):
     return text
 
 
-def sparkline(values, x, y, w, h, color):
-    svg = ""
-    if len(values) >= 2:
-        lo, hi = min(values), max(values)
-        rng = (hi - lo) or 1
-        pts = [(x + w * i / (len(values) - 1), y + h - h * (v - lo) / rng) for i, v in enumerate(values)]
-        line = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
-        area = f"{x},{y + h} {line} {x + w},{y + h}"
-        svg = (f'<polygon points="{area}" fill="{color}" fill-opacity="0.12"/>'
-               f'<polyline points="{line}" fill="none" stroke="{color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
-    return svg
+def weekly_bars(dates, today, t, x=48, w=270, base=236, tall=34, gap=4):
+    """Releases per week over the last WEEKS weeks, each week the seven days ending on a multiple of seven days
+    before today, so the newest bar is always a full week."""
+    counts = [0] * WEEKS
+    for d in dates:
+        age = (today - d).days // 7
+        if 0 <= age < WEEKS:
+            counts[WEEKS - 1 - age] += 1
+    peak = max(counts) or 1
+    bw = (w - gap * (WEEKS - 1)) / WEEKS
+    bars = []
+    for i, n in enumerate(counts):
+        h = max(2, tall * n / peak)
+        fill, opacity = (t["gold"], 1) if n else (t["track"], 0.15)
+        bars.append(f'<rect x="{x + i * (bw + gap):.1f}" y="{base - h:.1f}" width="{bw:.1f}" height="{h:.1f}" rx="2" '
+                    f'fill="{fill}" fill-opacity="{opacity}"/>')
+    return (f'<text x="{x}" y="{base - tall - 14}" font-family="{SANS}" font-size="15" fill="{t["muted"]}">'
+            f'<tspan font-weight="700" fill="{t["ink"]}">{sum(counts)} releases</tspan> in the last {WEEKS} weeks</text>'
+            f'{"".join(bars)}'
+            f'<text x="{x}" y="{base + 18}" font-family="{MONO}" font-size="11" fill="{t["faint"]}">{WEEKS} weeks ago</text>'
+            f'<text x="{x + w}" y="{base + 18}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t["faint"]}">This week</text>')
 
 
-def card(theme, repos, history, today):
+def card(theme, repos, release_dates, history, today):
     t = THEMES[theme]
     total = sum(r["downloads"] for r in repos.values())
     top = sorted(repos.items(), key=lambda kv: -kv[1]["downloads"])[:TOP]
@@ -151,9 +145,6 @@ def card(theme, repos, history, today):
             f'<rect x="580" y="{y - 11}" width="210" height="10" rx="5" fill="{t["track"]}" fill-opacity="0.07"/>'
             f'<rect x="580" y="{y - 11}" width="{width:.1f}" height="10" rx="5" fill="{t["gold"]}"/>'
             f'<text x="852" y="{y}" text-anchor="end" font-family="{MONO}" font-size="14" fill="{t["ink"]}">{r["downloads"]:,}</text>')
-    curve, first = release_curve(repos, today)
-    spark = sparkline(curve, 48, 178, 270, 56, t["gold"])
-    curve_note = f"by release date, {first:%b} {first.year} to today"
     bg0, bg1 = t["bg"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{H}" viewBox="0 0 900 {H}">
   <defs>
@@ -177,8 +168,7 @@ def card(theme, repos, history, today):
   <text x="68" y="118" font-family="{SANS}" font-size="56" font-weight="700" fill="{t["ink"]}">{total:,}</text>
   <text x="70" y="140" font-family="{SANS}" font-size="15" fill="{t["muted"]}">across {len(repos)} projects</text>
   <text x="48" y="166" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["gold_text"]}">{escape(trend_line(history, today))}</text>
-  {spark}
-  <text x="48" y="254" font-family="{MONO}" font-size="11" fill="{t["faint"]}">{curve_note}</text>
+  {weekly_bars(release_dates, today, t)}
   <line x1="340" y1="40" x2="340" y2="{H - 42}" stroke="{t["track"]}" stroke-opacity="0.08" stroke-width="2"/>
   {"".join(rows)}
   <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">files downloaded from GitHub releases</text>
@@ -188,7 +178,7 @@ def card(theme, repos, history, today):
 
 if __name__ == "__main__":
     today = datetime.datetime.now(datetime.timezone.utc).date()
-    repos = collect()
+    repos, release_dates = collect()
     history = json.load(open(HISTORY, encoding="utf-8")) if os.path.exists(HISTORY) else {}
     totals = {name: r["downloads"] for name, r in sorted(repos.items())}
     if record(history, today.isoformat(), totals):
@@ -197,5 +187,5 @@ if __name__ == "__main__":
             f.write("\n")
     for theme in THEMES:
         with open(os.path.join(ROOT, "assets", f"stats-{theme}.svg"), "w", encoding="utf-8", newline="\n") as f:
-            f.write(card(theme, repos, history, today))
+            f.write(card(theme, repos, release_dates, history, today))
     print(f"{sum(r['downloads'] for r in repos.values()):,} downloads across {len(repos)} repos")
