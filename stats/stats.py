@@ -166,7 +166,7 @@ def card(theme, repos, history, today):
   {spark}
   <line x1="340" y1="40" x2="340" y2="{H - 42}" stroke="{t["track"]}" stroke-opacity="0.08" stroke-width="2"/>
   {"".join(rows)}
-  <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">files downloaded from GitHub releases, addon updates included</text>
+  <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">files downloaded from GitHub releases</text>
 </svg>
 """
 
