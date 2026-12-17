@@ -3,8 +3,9 @@
     GH_TOKEN=... py -I -X utf8 stats/stats.py
 
 GitHub only reports running totals, so each run records the per-repo totals in stats/history.json when they differ
-from the last snapshot; the trend and sparkline come from that history. Writes assets/stats-dark.svg and
-assets/stats-light.svg. Standard library only, so the workflow needs no installs.
+from the last snapshot; the "+N" trend line comes from that history. The curve under it counts each release's
+downloads on the day the release was published, so it reaches back before the history and is labeled as such.
+Writes assets/stats-dark.svg and assets/stats-light.svg. Standard library only, so the workflow needs no installs.
 """
 import datetime, json, os, urllib.request
 from xml.sax.saxutils import escape
@@ -15,7 +16,7 @@ HISTORY = os.path.join(ROOT, "stats", "history.json")
 TOP = 6
 H = 304
 TREND_DAYS = 30
-SPARK_DAYS = 90
+CURVE_POINTS = 135
 NAMES = {
     "SynastriaLauncher": "Synastria Launcher",
     "SynastriaCompanion": "Synastria Companion",
@@ -65,6 +66,7 @@ def collect():
                     "downloads": total,
                     "tag": latest["tag_name"] if latest else None,
                     "date": latest["published_at"][:10] if latest else None,
+                    "by_release": [(r["published_at"][:10], sum(a["download_count"] for a in r["assets"])) for r in releases],
                 }
     return repos
 
@@ -84,11 +86,21 @@ def total_on(history, day):
     return sum(history[max(days)].values()) if days else None
 
 
-def series(history, end, span):
-    """Daily totals for the span days ending at end, starting from the first snapshot if that is later."""
-    first = datetime.date.fromisoformat(min(history))
-    start = max(end - datetime.timedelta(days=span - 1), first)
-    return [total_on(history, (start + datetime.timedelta(days=i)).isoformat()) for i in range((end - start).days + 1)]
+def release_curve(repos, today):
+    """Cumulative downloads with each release's files counted on the day it was published, from the first release
+    to today, sampled down to at most CURVE_POINTS points. Returns the points and the first release date."""
+    per_day = {}
+    for r in repos.values():
+        for day, count in r["by_release"]:
+            per_day[day] = per_day.get(day, 0) + count
+    first = datetime.date.fromisoformat(min(per_day))
+    days = [first + datetime.timedelta(days=i) for i in range((today - first).days + 1)]
+    running, points = 0, []
+    for day in days:
+        running += per_day.get(day.isoformat(), 0)
+        points.append(running)
+    step = max(1, len(points) // CURVE_POINTS)
+    return points[::step] + ([points[-1]] if (len(points) - 1) % step else []), first
 
 
 def short_date(iso):
@@ -139,7 +151,9 @@ def card(theme, repos, history, today):
             f'<rect x="580" y="{y - 11}" width="210" height="10" rx="5" fill="{t["track"]}" fill-opacity="0.07"/>'
             f'<rect x="580" y="{y - 11}" width="{width:.1f}" height="10" rx="5" fill="{t["gold"]}"/>'
             f'<text x="852" y="{y}" text-anchor="end" font-family="{MONO}" font-size="14" fill="{t["ink"]}">{r["downloads"]:,}</text>')
-    spark = sparkline(series(history, today, SPARK_DAYS), 48, 178, 270, 56, t["gold"]) if history else ""
+    curve, first = release_curve(repos, today)
+    spark = sparkline(curve, 48, 178, 270, 56, t["gold"])
+    curve_note = f"by release date, {first:%b} {first.year} to today"
     bg0, bg1 = t["bg"]
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{H}" viewBox="0 0 900 {H}">
   <defs>
@@ -164,6 +178,7 @@ def card(theme, repos, history, today):
   <text x="70" y="140" font-family="{SANS}" font-size="15" fill="{t["muted"]}">across {len(repos)} projects</text>
   <text x="48" y="166" font-family="{SANS}" font-size="15" font-weight="600" fill="{t["gold_text"]}">{escape(trend_line(history, today))}</text>
   {spark}
+  <text x="48" y="254" font-family="{MONO}" font-size="11" fill="{t["faint"]}">{curve_note}</text>
   <line x1="340" y1="40" x2="340" y2="{H - 42}" stroke="{t["track"]}" stroke-opacity="0.08" stroke-width="2"/>
   {"".join(rows)}
   <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">files downloaded from GitHub releases</text>
