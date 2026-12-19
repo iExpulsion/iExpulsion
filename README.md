@@ -5,7 +5,7 @@
 
 <div align="center">
 
-I'm a C# and .NET developer, with Lua and Python alongside, building tools for games: World of Warcraft 3.3.5a addons for [AzerothCore](https://github.com/azerothcore/azerothcore-wotlk) servers, a .NET desktop launcher, and C# mods for [Erenshor](https://store.steampowered.com/app/2382520/Erenshor/). I build them end to end, from data pipelines and UI libraries to tests, release CI and documentation.
+I'm a C# and .NET developer, with Lua and Python alongside, building tools for games: a Path of Exile 2 overlay, World of Warcraft 3.3.5a addons for [AzerothCore](https://github.com/azerothcore/azerothcore-wotlk) servers, a .NET desktop launcher, and C# mods for [Erenshor](https://store.steampowered.com/app/2382520/Erenshor/). I build them end to end, from data pipelines and UI libraries to tests, release CI and documentation.
 
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![Lua](https://img.shields.io/badge/Lua-2C2D72?style=flat-square&logo=lua&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![Avalonia](https://img.shields.io/badge/Avalonia-8B44AC?style=flat-square&logo=avaloniaui&logoColor=white) ![Unity](https://img.shields.io/badge/Unity-000000?style=flat-square&logo=unity&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
@@ -18,15 +18,26 @@ I'm a C# and .NET developer, with Lua and Python alongside, building tools for g
 
 ## Highlights
 
-### [Synastria Launcher](https://github.com/iExpulsion/SynastriaLauncher)
+### [ExileLens](https://github.com/iExpulsion/ExileLens-Releases)
 
-<a href="https://github.com/iExpulsion/SynastriaLauncher"><img alt="Synastria Launcher promo" src="assets/promos/launcher.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/ExileLens-Releases"><img alt="ExileLens promo" src="assets/promos/exilelens.png" width="100%"></a>
 
-A desktop launcher that patches the game client, keeps addons up to date and installs optional mods from one window.
+A Path of Exile 2 overlay, in beta: hover an item, press F2, and it says whether to equip, craft, salvage or sell it for your build.
 
-- .NET 10 and Avalonia 12, shipped as one self-contained, trimmed exe, with the logic in a UI-free core library.
-- Client patches load at startup through a small native DLL that CI compiles alongside the app, so every change can be switched off and undone.
-- xUnit tests, including parity tests that run the older PowerShell patcher it replaced and compare the results.
+- .NET 10 and Avalonia, rewritten from an earlier Python version; golden tests hold the Python version's answers for every test item, mod line and popup, and the .NET version has to match them.
+- Reads only the item text the game copies on Ctrl+C and the screen, using Windows' built-in text recognition for the Character panel. It never reads game memory or sends input on its own.
+- Build Lab runs Path of Building's own calculations headless on its LuaJIT runtime, downloaded and verified from its update manifest, to rank skills and generate loot filters, gear weights and passive tree routes.
+
+### [QuestGPS](https://github.com/iExpulsion/QuestGPS)
+
+<a href="https://github.com/iExpulsion/QuestGPS"><img alt="QuestGPS promo" src="assets/promos/questgps.png" width="100%"></a>
+
+A quest helper, in alpha: map markers, a quest tracker and a route through every pickup, objective and turn-in in your zone, with an arrow to the next stop.
+
+- Built from AzerothCore's world database and the client's data, and decides which quests your character can take by the server's own rules: prerequisites, exclusive groups, breadcrumbs, reputation and quest conditions.
+- Routes travel between zones through the passes worked out from the server's navigation mesh, and take flight paths, boats and portals when they're quicker.
+- Every data build measures its coverage by running the addon's own objective code against the built data: 99.4% of the 8,245 quests a character can do have their giver, every objective and turn-in placed.
+- Server-specific quests and travel come from a module, [QuestGPS-Synastria](https://github.com/iExpulsion/QuestGPS-Synastria).
 
 ### [InstanceGPS](https://github.com/iExpulsion/InstanceGPS)
 
@@ -48,6 +59,25 @@ One-button rotations: priority lists with triggers, modes and an on-screen Rotat
 - Tested outside the game with a Lua harness that mocks the client API; CI syntax-checks and packages each release.
 - Server-specific classes and spells come from a module, [RotationAssist-Synastria](https://github.com/iExpulsion/RotationAssist-Synastria).
 
+### [MaterialCraftUI](https://github.com/iExpulsion/MaterialCraftUI)
+
+<a href="https://github.com/iExpulsion/MaterialCraftUI"><img alt="MaterialCraftUI promo" src="assets/promos/materialcraftui.png" width="100%"></a>
+
+The UI library behind all of my addons: a flat style kit on Material 3 color roles, in one file.
+
+- Themes, swappable skins, tables, lists, pickers and window scaling, shared by vendoring a stamped copy into each addon so every addon ships the exact version it was tested with.
+- Its own test suite and tagged releases with a changelog.
+
+### [Synastria Launcher](https://github.com/iExpulsion/SynastriaLauncher)
+
+<a href="https://github.com/iExpulsion/SynastriaLauncher"><img alt="Synastria Launcher promo" src="assets/promos/launcher.png" width="100%"></a>
+
+A desktop launcher that patches the game client, keeps addons up to date and installs optional mods from one window.
+
+- .NET 10 and Avalonia 12, shipped as one self-contained, trimmed exe, with the logic in a UI-free core library.
+- Client patches load at startup through a small native DLL that CI compiles alongside the app, so every change can be switched off and undone.
+- xUnit tests, including parity tests that run the older PowerShell patcher it replaced and compare the results.
+
 ### [Synastria Companion](https://github.com/iExpulsion/SynastriaCompanion)
 
 <a href="https://github.com/iExpulsion/SynastriaCompanion"><img alt="Synastria Companion promo" src="assets/promos/companion.png" width="100%"></a>
@@ -67,15 +97,6 @@ Saves, shares and applies whole character builds: perks, talents, glyphs, gear, 
 - Imports the community's existing build formats and exports its own versioned share strings.
 - Applies a build only after showing every change it will make, with a talent calculator built from the game's own data.
 - Works alone or beside Companion through the same documented API.
-
-### [MaterialCraftUI](https://github.com/iExpulsion/MaterialCraftUI)
-
-<a href="https://github.com/iExpulsion/MaterialCraftUI"><img alt="MaterialCraftUI promo" src="assets/promos/materialcraftui.png" width="100%"></a>
-
-The UI library behind every addon above: a flat style kit on Material 3 color roles, in one file.
-
-- Themes, swappable skins, tables, lists, pickers and window scaling, shared by vendoring a stamped copy into each addon so every addon ships the exact version it was tested with.
-- Its own test suite and tagged releases with a changelog.
 
 ## Erenshor Mods
 
