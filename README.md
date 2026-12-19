@@ -16,11 +16,9 @@ I'm a C# and .NET developer, with Lua and Python alongside, building tools for g
   <img alt="Release downloads across my projects, updated daily" src="assets/stats-light.svg" width="100%">
 </picture>
 
-## Highlights
+## Path of Exile 2
 
-### [ExileLens](https://github.com/iExpulsion/ExileLens-Releases)
-
-<a href="https://github.com/iExpulsion/ExileLens-Releases"><img alt="ExileLens promo" src="assets/promos/exilelens.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/ExileLens-Releases"><img alt="ExileLens: hover an item, press F2, know what to do with it" src="assets/promos/exilelens.svg" width="100%"></a>
 
 A Path of Exile 2 overlay, in beta: hover an item, press F2, and it says whether to equip, craft, salvage or sell it for your build.
 
@@ -28,9 +26,9 @@ A Path of Exile 2 overlay, in beta: hover an item, press F2, and it says whether
 - Reads only the item text the game copies on Ctrl+C and the screen, using Windows' built-in text recognition for the Character panel. It never reads game memory or sends input on its own.
 - Build Lab runs Path of Building's own calculations headless on its LuaJIT runtime, downloaded and verified from its update manifest, to rank skills and generate loot filters, gear weights and passive tree routes.
 
-### [QuestGPS](https://github.com/iExpulsion/QuestGPS)
+## World of Warcraft 3.3.5a Addons
 
-<a href="https://github.com/iExpulsion/QuestGPS"><img alt="QuestGPS promo" src="assets/promos/questgps.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/QuestGPS"><img alt="QuestGPS: your quest log, turned into a route" src="assets/promos/questgps.svg" width="100%"></a>
 
 A quest helper, in alpha: map markers, a quest tracker and a route through every pickup, objective and turn-in in your zone, with an arrow to the next stop.
 
@@ -39,9 +37,7 @@ A quest helper, in alpha: map markers, a quest tracker and a route through every
 - Every data build measures its coverage by running the addon's own objective code against the built data: 99.4% of the 8,245 quests a character can do have their giver, every objective and turn-in placed.
 - Server-specific quests and travel come from a module, [QuestGPS-Synastria](https://github.com/iExpulsion/QuestGPS-Synastria).
 
-### [InstanceGPS](https://github.com/iExpulsion/InstanceGPS)
-
-<a href="https://github.com/iExpulsion/InstanceGPS"><img alt="InstanceGPS promo" src="assets/promos/instancegps.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/InstanceGPS"><img alt="InstanceGPS: every boss, the shortest way there" src="assets/promos/instancegps.svg" width="100%"></a>
 
 A dungeon and raid GPS: an arrow, a map route and a boss tracker for every Classic, TBC and Wrath instance.
 
@@ -49,9 +45,7 @@ A dungeon and raid GPS: an arrow, a map route and a boss tracker for every Class
 - Walking routes come from the server's own navigation mesh, with teleporter unlocks, heroic-only bosses and faction differences modeled from its scripts ([how the routes are made](https://github.com/iExpulsion/InstanceGPS/blob/main/docs/ROUTES.md)).
 - A documented module API lets a server's differences live in a separate addon, like [InstanceGPS-Synastria](https://github.com/iExpulsion/InstanceGPS-Synastria).
 
-### [Rotation Assist](https://github.com/iExpulsion/RotationAssist)
-
-<a href="https://github.com/iExpulsion/RotationAssist"><img alt="Rotation Assist promo" src="assets/promos/rotationassist.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/RotationAssist"><img alt="Rotation Assist: your whole priority list, on one key" src="assets/promos/rotationassist.svg" width="100%"></a>
 
 One-button rotations: priority lists with triggers, modes and an on-screen Rotation Button.
 
@@ -59,18 +53,16 @@ One-button rotations: priority lists with triggers, modes and an on-screen Rotat
 - Tested outside the game with a Lua harness that mocks the client API; CI syntax-checks and packages each release.
 - Server-specific classes and spells come from a module, [RotationAssist-Synastria](https://github.com/iExpulsion/RotationAssist-Synastria).
 
-### [MaterialCraftUI](https://github.com/iExpulsion/MaterialCraftUI)
-
-<a href="https://github.com/iExpulsion/MaterialCraftUI"><img alt="MaterialCraftUI promo" src="assets/promos/materialcraftui.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/MaterialCraftUI"><img alt="MaterialCraftUI: Material 3 windows for your addon" src="assets/promos/materialcraftui.svg" width="100%"></a>
 
 The UI library behind all of my addons: a flat style kit on Material 3 color roles, in one file.
 
 - Themes, swappable skins, tables, lists, pickers and window scaling, shared by vendoring a stamped copy into each addon so every addon ships the exact version it was tested with.
 - Its own test suite and tagged releases with a changelog.
 
-### [Synastria Launcher](https://github.com/iExpulsion/SynastriaLauncher)
+## Synastria
 
-<a href="https://github.com/iExpulsion/SynastriaLauncher"><img alt="Synastria Launcher promo" src="assets/promos/launcher.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/SynastriaLauncher"><img alt="Synastria Launcher: patches, addons and mods in one window" src="assets/promos/launcher.svg" width="100%"></a>
 
 A desktop launcher that patches the game client, keeps addons up to date and installs optional mods from one window.
 
@@ -78,9 +70,7 @@ A desktop launcher that patches the game client, keeps addons up to date and ins
 - Client patches load at startup through a small native DLL that CI compiles alongside the app, so every change can be switched off and undone.
 - xUnit tests, including parity tests that run the older PowerShell patcher it replaced and compare the results.
 
-### [Synastria Companion](https://github.com/iExpulsion/SynastriaCompanion)
-
-<a href="https://github.com/iExpulsion/SynastriaCompanion"><img alt="Synastria Companion promo" src="assets/promos/companion.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/SynastriaCompanion"><img alt="Synastria Companion: cleaner replacements for Synastria's own windows" src="assets/promos/companion.svg" width="100%"></a>
 
 Replaces the server's own windows with one consistent window: perks, transmog, attunes, loot and the resource bank.
 
@@ -88,9 +78,7 @@ Replaces the server's own windows with one consistent window: perks, transmog, a
 - Shares attune progress with friends over a paced message queue that stays well under the server's chat rate limit.
 - Works alone or beside Build Suite through a small, documented API, never the other's internals.
 
-### [Synastria Build Suite](https://github.com/iExpulsion/SynastriaBuildSuite)
-
-<a href="https://github.com/iExpulsion/SynastriaBuildSuite"><img alt="Synastria Build Suite promo" src="assets/promos/buildsuite.png" width="100%"></a>
+<a href="https://github.com/iExpulsion/SynastriaBuildSuite"><img alt="Synastria Build Suite: save, share and apply a whole build in one place" src="assets/promos/buildsuite.svg" width="100%"></a>
 
 Saves, shares and applies whole character builds: perks, talents, glyphs, gear, affix priority and notes.
 
