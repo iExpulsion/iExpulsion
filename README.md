@@ -18,9 +18,11 @@ I'm a C# and .NET developer, with Lua and Python alongside, building tools for g
 
 ## Path of Exile 2
 
-<a href="https://github.com/iExpulsion/ExileLens-Releases"><img alt="ExileLens: hover an item, press F2, know what to do with it" src="assets/promos/exilelens.svg" width="100%"></a>
+<a href="https://iexpulsion.github.io/ExileLens/"><img alt="ExileLens: hover an item, press F2, know what to do with it" src="assets/promos/exilelens.svg" width="100%"></a>
 
 A Path of Exile 2 overlay, in beta: hover an item, press F2, and it says whether to equip, craft, salvage or sell it for your build.
+
+[Website](https://iexpulsion.github.io/ExileLens/) · [Downloads](https://github.com/iExpulsion/ExileLens-Releases/releases) · [Issues](https://github.com/iExpulsion/ExileLens-Releases/issues)
 
 - .NET 10 and Avalonia, rewritten from an earlier Python version; golden tests hold the Python version's answers for every test item, mod line and popup, and the .NET version has to match them.
 - Reads only the item text the game copies on Ctrl+C and the screen, using Windows' built-in text recognition for the Character panel. It never reads game memory or sends input on its own.
