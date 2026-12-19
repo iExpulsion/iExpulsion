@@ -31,5 +31,22 @@
   "SynastriaBuildSuite": 196,
   "SynastriaCompanion": 453,
   "SynastriaLauncher": 450
+ },
+ "2026-12-19": {
+  "AddonTraffic": 33,
+  "ExileLens-Releases": 30,
+  "Expulsion.Erenshor.SpellSkillCleanupFix": 300,
+  "Expulsion.Erenshor.VendorInfo": 90,
+  "Expulsion.Erenshor.Wellstone": 210,
+  "Expulsion.Erenshor.WikiMap": 271,
+  "Expulsion.Erenshor.ZoneInfo": 413,
+  "InstanceGPS": 546,
+  "InstanceGPS-Synastria": 194,
+  "QuestGPS": 2,
+  "RotationAssist": 219,
+  "RotationAssist-Synastria": 72,
+  "SynastriaBuildSuite": 197,
+  "SynastriaCompanion": 464,
+  "SynastriaLauncher": 462
  }
 }
