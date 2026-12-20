@@ -123,8 +123,8 @@ def weekly_bars(dates, today, t, x=48, w=270, base=236, tall=34, gap=4):
     return (f'<text x="{x}" y="{base - tall - 14}" font-family="{SANS}" font-size="15" fill="{t["muted"]}">'
             f'<tspan font-weight="700" fill="{t["ink"]}">{sum(counts)} releases</tspan> in the last {WEEKS} weeks</text>'
             f'{"".join(bars)}'
-            f'<text x="{x}" y="{base + 18}" font-family="{MONO}" font-size="11" fill="{t["faint"]}">{WEEKS} weeks ago</text>'
-            f'<text x="{x + w}" y="{base + 18}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t["faint"]}">This week</text>')
+            f'<text x="{x}" y="{base + 18}" font-family="{MONO}" font-size="11" fill="{t["faint"]}">{WEEKS} Weeks Ago</text>'
+            f'<text x="{x + w}" y="{base + 18}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{t["faint"]}">This Week</text>')
 
 
 def card(theme, repos, release_dates, history, today):
@@ -171,7 +171,7 @@ def card(theme, repos, release_dates, history, today):
   {weekly_bars(release_dates, today, t)}
   <line x1="340" y1="40" x2="340" y2="{H - 42}" stroke="{t["track"]}" stroke-opacity="0.08" stroke-width="2"/>
   {"".join(rows)}
-  <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">files downloaded from GitHub releases</text>
+  <text x="852" y="{H - 18}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{t["faint"]}">Files downloaded from GitHub releases</text>
 </svg>
 """
 
